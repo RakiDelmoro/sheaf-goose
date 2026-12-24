@@ -38,6 +38,8 @@ def main(argv=None):
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--optimizer", choices=["acorn", "adam", "streamq"], default=None)
     p.add_argument("--config", default=os.path.join("configs", "default.yaml"))
+    p.add_argument("--device", choices=["auto", "cpu", "cuda"], default=None,
+                   help="override config device (auto selects CUDA when available)")
     p.add_argument("--experiment", default=None, help="experiment directory name under atari_results")
     p.add_argument("--out-root", default=DEFAULT_OUT_ROOT)
     p.add_argument("--extra-frames-without-reward", type=int, default=18000)
@@ -52,6 +54,8 @@ def main(argv=None):
 
     optimizer = args.optimizer or str(config.get("optimizer", "acorn")).lower()
     config["optimizer"] = optimizer
+    if args.device:
+        config["device"] = args.device
     games = [g.strip() for g in args.game.split(",") if g.strip()]
     if not games:
         raise SystemExit("empty --game")
@@ -107,7 +111,7 @@ def main(argv=None):
     env.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 
     print(f"[runner] config={config_path}")
-    print(f"[runner] optimizer={optimizer} games={games} frames={total_frames} seed={args.seed}")
+    print(f"[runner] optimizer={optimizer} devices={config.get('device', 'auto')} games={games} frames={total_frames} seed={args.seed}")
     print(f"[runner] instance_dir={instance_dir}")
     print("[runner] cmd: " + " ".join(cmd))
     rc = subprocess.run(cmd, cwd=ROOT, env=env).returncode

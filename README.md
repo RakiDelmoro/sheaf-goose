@@ -160,12 +160,38 @@ summary CSVs are written to `results/`.
   - E-D(4) uses `conv_optimizer: adam`, updating the conv stem with Adam while
     ACORN updates W/U.
 
-## Environment note
+## Environment and hardware portability
 
-The devcontainer preinstalled PyTorch `2.2.0a0` which is incompatible with
-NumPy 2.x (`Torch was not compiled with NumPy support`). `ale-py==0.12.1` was
-installed and NumPy pinned to `1.26.4`; the harness itself runs unmodified.
-The machine GPU is a Quadro RTX 4000 8 GB (CUDA available, `device=cuda`).
+The code is device-agnostic. Every config uses `device: auto`, which selects
+CUDA when available and otherwise falls back to CPU. `runner.py` also accepts
+`--device {auto,cpu,cuda}` to override a config. The agent logs its selected
+device (`[agent] device=...`) and writes it to `agent_notes.json`.
+
+- CPU-only machines can run tests and smoke checks; full Atari training will
+  be much slower.
+- NVIDIA machines need a PyTorch build compatible with the local driver/GPU
+  (for RTX 50-series/sm_120, use cu128 or newer).
+- `requirements.txt` pins the non-PyTorch dependencies. Install PyTorch
+  separately for your machine, for example:
+
+```bash
+# CUDA build (choose the index matching your driver/GPU)
+pip install torch --index-url https://download.pytorch.org/whl/cu128
+# or CPU-only build
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+```
+
+Check the environment before a long run:
+
+```bash
+python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'cpu')"
+```
+
+The devcontainer image `nvcr.io/nvidia/pytorch:24.01-py3` is a convenience
+used for the original experiments. It preinstalled PyTorch `2.2.0a0`, which is
+incompatible with NumPy 2.x; this repo therefore pins `numpy==1.26.4` and
+`ale-py==0.12.1`. On a different machine, use a PyTorch/NumPy pair compatible
+with that machine's GPU and driver.
 
 ## What would falsify the design
 

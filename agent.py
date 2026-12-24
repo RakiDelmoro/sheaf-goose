@@ -440,17 +440,23 @@ class Agent(BenchmarkAgent):
         # slow decomposed bilinear resize; it is not needed for reproducibility
         # of the ops used here on CPU/GPU with the same seed.
         torch.use_deterministic_algorithms(False)
-        torch.backends.cudnn.deterministic = True
-        torch.backends.cudnn.benchmark = False
-        torch.backends.cudnn.allow_tf32 = False
-        torch.backends.cuda.matmul.allow_tf32 = False
+        if hasattr(torch.backends, "cudnn"):
+            torch.backends.cudnn.deterministic = True
+            torch.backends.cudnn.benchmark = False
+            torch.backends.cudnn.allow_tf32 = False
+        if torch.cuda.is_available() and hasattr(torch.backends, "cuda"):
+            torch.backends.cuda.matmul.allow_tf32 = False
         self.rng = np.random.default_rng(self.seed)
-
+ 
         dev = str(kw.get("device", "auto")).lower()
         if dev in ("auto", "none", ""):
             self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        elif dev.startswith("cuda") and not torch.cuda.is_available():
+            print(f"[agent] requested device={dev} but CUDA is unavailable; falling back to cpu")
+            self.device = torch.device("cpu")
         else:
             self.device = torch.device(dev)
+        print(f"[agent] device={self.device} torch={torch.__version__} cuda_available={torch.cuda.is_available()}")
 
         # hyperparameters
         self.alpha0 = _as_float(kw.get("alpha0"), 1e-3)
