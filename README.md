@@ -1,5 +1,3 @@
-# sheaf-goose
-Sheaf-ADMM perception for ARC-AGI-3: replacing monolithic CNNs with learnable multi-agent coordination over local grid views.
 # ACORN on GMAtari
 
 This is ACORN on the GMAtari harness. It is not a GMAtari benchmark score (which requires 32 games x 400k frames x >= 4 seeds). No replay, no parallel environments, no evaluation episodes.

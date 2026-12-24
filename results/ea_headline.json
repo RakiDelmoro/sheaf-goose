@@ -1,0 +1,44 @@
+[
+  {
+    "trigger_frame": 39999,
+    "finalize_frame": 45000,
+    "cold_count": 427539,
+    "reopened_count": 13174,
+    "fraction_reopened": 0.030813563207099236
+  },
+  {
+    "trigger_frame": 79999,
+    "finalize_frame": 85000,
+    "cold_count": 427514,
+    "reopened_count": 18,
+    "fraction_reopened": 4.210388431723873e-05
+  },
+  {
+    "trigger_frame": 39999,
+    "finalize_frame": 45000,
+    "cold_count": 427540,
+    "reopened_count": 13910,
+    "fraction_reopened": 0.032534967488422134
+  },
+  {
+    "trigger_frame": 79999,
+    "finalize_frame": 85000,
+    "cold_count": 427303,
+    "reopened_count": 150,
+    "fraction_reopened": 0.00035103895830359254
+  },
+  {
+    "trigger_frame": 39999,
+    "finalize_frame": 45000,
+    "cold_count": 427552,
+    "reopened_count": 6109,
+    "fraction_reopened": 0.014288320484993637
+  },
+  {
+    "trigger_frame": 79999,
+    "finalize_frame": 85000,
+    "cold_count": 427427,
+    "reopened_count": 115,
+    "fraction_reopened": 0.00026905179130003485
+  }
+]

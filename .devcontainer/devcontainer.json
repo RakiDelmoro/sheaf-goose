@@ -1,0 +1,59 @@
+{
+    "name": "sheaf-goose dev",
+    "image": "nvcr.io/nvidia/pytorch:24.01-py3",
+
+    "runArgs": [
+        "--gpus",
+        "all"
+    ],
+
+    "features": {
+        "ghcr.io/devcontainers/features/common-utils:2": {
+            "installZsh": "true",
+            "configureZshAsDefaultShell": "true",
+            "installOhMyZsh": "false",
+            "installOhMyZshConfig": "false",
+            "username": "vscode",
+            "userUid": "1000",
+            "userGid": "1000",
+            "upgradePackages": "true"
+        },
+        "ghcr.io/devcontainers/features/python:1": {
+            "installTools": "true",
+            "toolsToInstall": "uv,ruff,mypy,MonkeyType,bandit"
+        },
+        "ghcr.io/devcontainers/features/git:1": {
+            "version": "os-provided",
+            "ppa": "false"
+        }
+    },
+
+    "forwardPorts": [6006],
+
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "python.defaultInterpreterPath": "/usr/bin/python3"
+            },
+            "extensions": [
+                "ms-python.python",
+                "ms-python.debugpy",
+                "ms-python.vscode-pylance",
+                "ms-python.isort",
+                "ms-toolsai.jupyter",
+                "ms-toolsai.jupyter-keymap",
+                "ms-toolsai.vscode-jupyter-cell-tags",
+                "ms-toolsai.jupyter-renderers",
+                "ms-toolsai.vscode-jupyter-slideshow",
+                "ms-toolsai.tensorboard",
+                "charliermarsh.ruff"
+            ]
+        }
+    },
+
+    "remoteUser": "root",
+
+    "onCreateCommand": "sudo ln -sf /usr/bin/dash /usr/bin/sh",
+
+    "postCreateCommand": "git submodule update --init --recursive && uv venv && source .venv/bin/activate && uv pip install -r requirements.txt && cp .env-example .env 2>/dev/null || true"
+}
