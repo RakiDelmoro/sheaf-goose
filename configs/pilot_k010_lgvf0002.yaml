@@ -1,0 +1,27 @@
+# Step 2 pilot: kappa=0.1, lambda_gvf=0.002 (strong head-balance test), diagnostics on.
+alpha0: 1.0e-3
+alpha_min: 1.0e-7
+alpha_max: 1.0e-1
+eta_theta: 0.03
+lam: 0.01
+kappa: 0.1
+eta_overshoot: 0.1
+zeta: 1.0e-5
+gamma: 0.99
+n_step: 3
+action_repeat: 4
+eps_start: 1.0
+eps_end: 0.05
+eps_anneal_decisions: 10000
+k: 60
+lambda_q: 1.0
+lambda_gvf: 0.002
+use_gate: 1
+meta: 1
+no_conv: 0
+conv_optimizer: acorn
+adam_lr: 6.0e-4
+log_enabled: 1
+g7_scale: 10.0
+diagnostics: 1
+device: auto

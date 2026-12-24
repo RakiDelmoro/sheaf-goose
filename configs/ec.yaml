@@ -1,0 +1,19 @@
+# E-C ACORN vs Adam: identical architecture, 100k frames, 3 seeds
+# optimizer chosen by runner --optimizer {acorn,adam}; Adam lr 6e-4 betas (0.9,0.999)
+alpha0: 1.0e-3
+eta_theta: 0.03
+lam: 0.01
+kappa: 1.0
+eta_overshoot: 0.1
+zeta: 1.0e-5
+gamma: 0.99
+n_step: 3
+action_repeat: 4
+k: 60
+lambda_q: 1.0
+lambda_gvf: 0.2
+use_gate: 1
+meta: 1
+no_conv: 0
+adam_lr: 6.0e-4
+device: auto
