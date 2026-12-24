@@ -98,8 +98,24 @@ learned alphas, T5 gate behaviour (noise cold, consistent signal hot), T6
 boundaries/first frame, T7 action-before-update no-leak ordering, T8 seed
 determinism over 1000 actions.
 
-## Running
+## Fresh clone setup
 
+```bash
+git clone https://github.com/RakiDelmoro/sheaf-goose.git
+cd sheaf-goose
+git submodule update --init --recursive
+# in the devcontainer image PyTorch is preinstalled
+uv venv --system-site-packages
+source .venv/bin/activate
+uv pip install -r requirements.txt
+python -m pytest -q
+```
+
+The unmodified GMAtari harness is a submodule at `atari_benchmark/` pinned to
+`bb796ec0cc5fb0fe9de9987cb8a26366cc5841dd`.
+
+## Running
+ 
 ```bash
 # single game
 python runner.py --game asterix --frames 100000 --seed 0 \

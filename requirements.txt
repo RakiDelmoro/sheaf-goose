@@ -1,0 +1,8 @@
+# Non-PyTorch Python dependencies for ACORN on GMAtari.
+# PyTorch with CUDA must be installed separately (the devcontainer image
+# nvcr.io/nvidia/pytorch:24.01-py3 provides it).
+numpy==1.26.4
+ale-py==0.12.1
+pyyaml
+pytest
+matplotlib
